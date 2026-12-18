@@ -17,6 +17,7 @@ spec:
     - protocol: TCP
       port: 61616
       targetPort: 61616
+      name: "openwire"
     {{- if .Values.mq.prometheusJmxExporter.enabled }}
     - protocol: TCP
       port: 9404

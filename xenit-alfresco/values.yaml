@@ -114,6 +114,8 @@ acs:
   serviceMonitor:
     # If `true`, a ServiceMonitor resource for the prometheus-operator is created
     enabled: false
+    labels:
+      release: ACS
     matchLabels:
       app.kubernetes.io/name: acs-service
     # Relabelings for the Servicemonitor
@@ -236,10 +238,12 @@ mq:
     enabled: false
     image:
       registry: 'ghcr.io'
-      repository: 'jmx-prometheus-javaagent'
+      repository: 'xenit-eu/jmx-prometheus-javaagent'
       tag: '1.0.1'
   serviceMonitor:
     enabled: false
+    labels:
+      release: ACS
     matchLabels:
       app.kubernetes.io/name: mq-service
     relabelings:
@@ -303,6 +307,8 @@ solr:
   serviceMonitor:
     # If `true`, a ServiceMonitor resource for the prometheus-operator is created
     enabled: false
+    labels:
+      release: ACS
     matchLabels:
       app.kubernetes.io/name: solr-service
     # Relabelings for the Servicemonitor
@@ -356,6 +362,8 @@ transformServices:
       enabled: true
     serviceMonitor:
       enabled: false
+      labels:
+        release: ACS
       matchLabels:
         app.kubernetes.io/name: transform-core-aio-service
       relabelings: [ ]

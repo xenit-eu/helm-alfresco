@@ -7,6 +7,10 @@ kind: ServiceMonitor
 metadata:
   name: {{ $key }}-servicemonitor
   namespace: {{ $.Release.Namespace | quote }}
+  {{- with .labels }}
+  labels:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   selector:
     matchLabels:

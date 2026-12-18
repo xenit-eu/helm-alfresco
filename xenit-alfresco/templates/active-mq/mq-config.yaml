@@ -30,11 +30,6 @@ metadata:
 data:
   config.yml: |
     # Basic JMX exporter config
-    lowercaseOutputName: true
-    lowercaseOutputLabelNames: true
-data:
-  config.yml: |
-    # Basic JMX exporter config
     lowercaseOutputName: false
     lowercaseOutputLabelNames: true
     rules:
