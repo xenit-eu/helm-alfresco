@@ -10,6 +10,9 @@ data:
   ACTIVEMQ_CONFIG_MINMEMORY: 512Mi
   ACTIVEMQ_CONFIG_MAXMEMORY: 2048Mi
   ACTIVEMQ_BROKER_NAME: mq
+  {{- if .Values.mq.prometheusJmxExporter.enabled }}
+  ACTIVEMQ_OPTS: -javaagent:/jmx-agent/jmx_prometheus_javaagent.jar=9404:/etc/jmx-config/config.yml
+  {{- end }}
   {{- if .Values.mq.additionalEnvironmentVariables }}
   {{ toYaml .Values.mq.additionalEnvironmentVariables | nindent 2 }}
   {{- end }}

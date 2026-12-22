@@ -40,11 +40,6 @@ spec:
         - name: activemq
           image: {{ .Values.mq.image.registry }}/{{ .Values.mq.image.repository }}:{{ .Values.mq.image.tag }}
           imagePullPolicy: {{ .Values.mq.imagePullPolicy | default "IfNotPresent" }}
-          {{- if .Values.mq.prometheusJmxExporter.enabled }}
-          env:
-            - name: JAVA_TOOL_OPTIONS
-              value: "-javaagent:/jmx-agent/jmx_prometheus_javaagent.jar=9404:/etc/jmx-config/config.yml"
-          {{- end }}
           envFrom:
             - configMapRef:
                 name: mq-configmap

@@ -1342,7 +1342,7 @@ This value is ONLY used by the auto-instrumentation, Prometheus-JMX-Exporter doe
   enabled: false
   image:
     registry: 'ghcr.io'
-    repository: 'jmx-prometheus-javaagent'
+    repository: 'xenit-eu/jmx-prometheus-javaagent'
     tag: '1.0.1'
   ```
   
@@ -2654,8 +2654,28 @@ When enabling serviceMonitor for a component there is no more need to annotate t
 acs / solr / mq / transformservices:transformcoreaio:
   serviceMonitor:
     enabled: true
+    labels:
+      release: ACS
+    matchLabels:
+      app.kubernetes.io/name: ...
+    # Relabelings for the Servicemonitor
+    relabelings: [ ]
+    # metricRelabelings for the Servicemonitor
+    metricRelabelings:
+    # The path at which metrics are served
+    path: alfresco/s/alfred/telemetry/prometheus
+    # The Service port at which metrics are served
+    # This requires a port NAME, not a port number.
+    port: "acs"
+    # The scheme to use for scraping metrics ("http" or "https"); 
+    # defaults to http
+    scheme: "http"
 ```
-
+* `labels.release`:  Each serviceMonitor also has a labels setting. These labels are added to the ServiceMonitor resource itself, so they
+  must match the serviceMonitorSelector of your Prometheus (with kube-prometheus-stack this is usually
+  release: <name of the kube-prometheus-stack release>). Some monitoring stacks do not use this label and allow all servicemonitors.
+* More information on relabeling can be found here: https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.RelabelConfig
+* The MQ serviceMonitor scrapes the `metrics` port, which only exists when `mq.prometheusJmxExporter.enabled` is `true`.
 
 Default scrape settings that apply to all servicemonitors are:
 ```yaml
