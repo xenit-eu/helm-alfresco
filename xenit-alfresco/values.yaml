@@ -249,7 +249,7 @@ solr:
     image:
       registry: 'docker.io'
       repository: 'curlimages/curl'
-      tag: '8.15.0'
+      tag: '8.24.0'
   readinessProbe:
     enabled: true
     failureThreshold: 3
